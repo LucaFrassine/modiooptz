@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MODIO - Sistema Operativo Aziendale per PMI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0A1128;
+            --gold: #D4AF37;
+            --ivory: #FFFFF0;
+            --gold-hover: #B8941F;
+            --navy-light: #1a2744;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--navy);
+            background-color: var(--ivory);
+            line-height: 1.7;
+            font-size: 17px;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        h2 {
+            font-size: 2.75rem;
+            font-weight: 600;
+        }
+        
+        h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        header {
+            background-color: var(--navy);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gold);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ivory);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: color 0.3s;
+            letter-spacing: 0.02em;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+        
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--ivory);
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(7px, 7px);
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--ivory);
+            padding: 8rem 0 10rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.05) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            max-width: 900px;
+            margin-bottom: 2rem;
+            color: var(--ivory);
+        }
+        
+        .hero h2 {
+            max-width: 800px;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            color: var(--ivory);
+            opacity: 0.95;
+        }
+        
+        .hero-support {
+            max-width: 700px;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            opacity: 0.85;
+        }
+        
+        .cta-primary {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 1.1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .cta-primary:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .cta-secondary {
+            display: block;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        section {
+            padding: 6rem 0;
+        }
+        
+        .section-dark {
+            background-color: var(--navy);
+            color: var(--ivory);
+        }
+        
+        .section-light {
+            background-color: var(--ivory);
+            color: var(--navy);
+        }
+        
+        .section-accent {
+            background-color: #f8f7f4;
+            color: var(--navy);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .problem-card h3 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .problem-card p {
+            line-height: 1.8;
+        }
+        
+        .stats-box {
+            background-color: var(--navy-light);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .stats-box p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+        
+        .stats-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .solution-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .feature-item strong {
+            color: var(--gold);
+            min-width: 140px;
+        }
+        
+        .highlight-box {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border-radius: 2px;
+        }
+        
+        .highlight-box p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 3rem 2.5rem;
+            border: 1px solid #e0ddd5;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(10, 17, 40, 0.1);
+            border-color: var(--gold);
+        }
+        
+        .service-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 0.4rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        
+        .service-card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-focus {
+            color: var(--gold);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .service-card li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+        
+        .service-card li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+        
+        .service-footer {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0ddd5;
+        }
+        
+        .service-footer p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .service-footer strong {
+            color: var(--navy);
+        }
+        
+        .method-steps {
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+        
+        .method-step {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid rgba(255, 255, 240, 0.1);
+        }
+        
+        .method-step:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        
+        .step-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            min-width: 100px;
+        }
+        
+        .step-content h3 {
+            color: var(--ivory);
+            margin-bottom: 1rem;
+        }
+        
+        .step-output {
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 3px solid var(--gold);
+            font-size: 0.95rem;
+        }
+        
+        .step-output strong {
+            color: var(--gold);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-data {
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .case-snapshot {
+            background-color: var(--gold);
+            color: var(--navy);
+            padding: 3rem;
+            margin: 4rem 0;
+        }
+        
+        .case-snapshot strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .case-snapshot p {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+        
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .sector-card {
+            padding: 2.5rem 2rem;
+            background-color: white;
+            border: 1px solid #e0ddd5;
+            transition: all 0.3s;
+        }
+        
+        .sector-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        .sector-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        
+        .sector-card p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .about-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+        
+        .faq-list {
+            max-width: 900px;
+            margin: 3rem auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e0ddd5;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+        
+        .faq-answer {
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .final-cta {
+            text-align: center;
+            padding: 8rem 0;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--ivory);
+        }
+        
+        .final-cta h2 {
+            color: var(--ivory);
+            margin-bottom: 2rem;
+        }
+        
+        .final-cta p {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+        
+        footer {
+            background-color: var(--navy);
+            color: var(--ivory);
+            padding: 4rem 0 2rem;
+            border-top: 1px solid var(--gold);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--ivory);
+            text-decoration: none;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 240, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Tablet */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.5rem; }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .sectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .problem-grid,
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .solution-features {
+                gap: 1.5rem;
+            }
+        }
+        
+        /* Mobile Large */
+        @media (max-width: 768px) {
+            body {
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 0 1.25rem;
+            }
+            
+            h1 { 
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+            h2 { 
+                font-size: 1.75rem;
+                line-height: 1.3;
+            }
+            h3 { 
+                font-size: 1.35rem;
+            }
+            
+            .hero {
+                padding: 4rem 0 5rem;
+            }
+            
+            .hero h1 {
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.2rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-support {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            section {
+                padding: 3.5rem 0;
+            }
+            
+            .section-header {
+                margin-bottom: 3rem;
+            }
+            
+            .intro-text {
+                font-size: 1.05rem;
+                margin-bottom: 2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links.mobile-active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--navy);
+                padding: 2rem;
+                gap: 1.5rem;
+                border-top: 1px solid var(--gold);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                animation: slideDown 0.3s ease;
+            }
+            
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .nav-links.mobile-active a {
+                padding: 0.5rem 0;
+                font-size: 1.1rem;
+                border-bottom: 1px solid rgba(255, 255, 240, 0.1);
+            }
+            
+            .nav-links.mobile-active li:last-child a {
+                border-bottom: none;
+            }
+            
+            .problem-grid,
+            .benefits-grid,
+            .services-grid {
+                gap: 2rem;
+            }
+            
+            .sectors-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .method-step {
+                flex-direction: column;
+                gap: 1.5rem;
+                margin-bottom: 3rem;
+                padding-bottom: 3rem;
+            }
+            
+            .step-number {
+                font-size: 3rem;
+                min-width: auto;
+            }
+            
+            .solution-features {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .feature-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .feature-item strong {
+                min-width: auto;
+            }
+            
+            .cta-primary {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .service-card,
+            .sector-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .service-card ul,
+            .service-card li {
+                font-size: 0.9rem;
+            }
+            
+            .stats-box,
+            .highlight-box,
+            .case-snapshot {
+                padding: 2rem 1.5rem;
+            }
+            
+            .step-output {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .final-cta {
+                padding: 5rem 0;
+            }
+            
+            .final-cta p {
+                font-size: 1.05rem;
+                margin-bottom: 2rem;
+            }
+            
+            footer {
+                padding: 3rem 0 1.5rem;
+            }
+            
+            .footer-content {
+                gap: 2.5rem;
+            }
+        }
+        
+        /* Mobile Small */
+        @media (max-width: 480px) {
+            body {
+                font-size: 15px;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            h1 { 
+                font-size: 1.75rem;
+            }
+            h2 { 
+                font-size: 1.5rem;
+            }
+            h3 { 
+                font-size: 1.25rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            header {
+                padding: 1rem 0;
+            }
+            
+            .hero {
+                padding: 3rem 0 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.65rem;
+                margin-bottom: 1.25rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.05rem;
+                margin-bottom: 1.25rem;
+            }
+            
+            .hero-support {
+                font-size: 0.95rem;
+                margin-bottom: 1.75rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .section-header {
+                margin-bottom: 2.5rem;
+            }
+            
+            .intro-text {
+                font-size: 1rem;
+            }
+            
+            .cta-primary {
+                padding: 0.95rem 1.5rem;
+                font-size: 0.85rem;
+            }
+            
+            .cta-secondary {
+                font-size: 0.85rem;
+            }
+            
+            .problem-grid,
+            .benefits-grid,
+            .services-grid,
+            .sectors-grid {
+                gap: 1.75rem;
+            }
+            
+            .problem-card h3,
+            .benefit-card h3 {
+                font-size: 1.2rem;
+            }
+            
+            .stats-box p,
+            .case-snapshot p {
+                font-size: 0.95rem;
+            }
+            
+            .method-step {
+                margin-bottom: 2.5rem;
+                padding-bottom: 2.5rem;
+            }
+            
+            .step-number {
+                font-size: 2.5rem;
+            }
+            
+            .service-card,
+            .sector-card {
+                padding: 1.75rem 1.25rem;
+            }
+            
+            .service-card h3 {
+                font-size: 1.5rem;
+            }
+            
+            .service-tag {
+                font-size: 0.75rem;
+                padding: 0.35rem 1rem;
+                top: -10px;
+            }
+            
+            .service-footer p {
+                font-size: 0.85rem;
+            }
+            
+            .faq-question {
+                font-size: 1rem;
+            }
+            
+            .faq-answer {
+                font-size: 0.9rem;
+            }
+            
+            .final-cta {
+                padding: 4rem 0;
+            }
+            
+            .final-cta h2 {
+                font-size: 1.4rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .final-cta p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .footer-section h4 {
+                font-size: 1.1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .footer-section p,
+            .footer-links a {
+                font-size: 0.9rem;
+            }
+            
+            .footer-bottom {
+                font-size: 0.85rem;
+                padding-top: 1.5rem;
+            }
+        }
+        
+        /* Touch improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .cta-primary,
+            .nav-links a,
+            .footer-links a {
+                min-height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            .service-card:hover,
+            .sector-card:hover {
+                transform: none;
+            }
+            
+            .cta-primary:active {
+                transform: scale(0.98);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">MODIO</a>
+            <button class="mobile-menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="#problema">Il Problema</a></li>
+                <li><a href="#soluzione">Soluzione</a></li>
+                <li><a href="#servizi">Servizi</a></li>
+                <li><a href="#metodo">Metodo</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>L'azienda che funziona senza di te è un Asset.<br>Quella che dipende da te è un lavoro.</h1>
+            <h2>MODIO implementa il Sistema Operativo Aziendale che rende la tua PMI autonoma, scalabile e meno rischiosa. Trasformiamo il know-how critico in infrastruttura digitale permanente.</h2>
+            <p class="hero-support">Senza procedure codificate, la tua azienda è ostaggio delle persone. Con MODIO, costruisci continuità operativa e proteggi il valore del tuo asset.</p>
+            <a href="#contatti" class="cta-primary">Richiedi una Diagnosi Operativa</a>
+            <p class="cta-secondary">Colloquio strategico di 45 minuti. Nessun impegno.</p>
+        </div>
+    </section>
+
+    <section id="problema" class="section-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2>Il caos operativo che distrugge valore</h2>
+                <p class="intro-text">La maggior parte delle PMI italiane non fallisce per mancanza di fatturato. Fallisce per disorganizzazione interna. L'assenza di un sistema operativo codificato genera attrito costante, errori ripetuti e dipendenza strutturale dalle persone chiave.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Onboarding inefficace</h3>
+                    <p>Ogni nuovo assunto richiede mesi per essere produttivo. Il know-how è frammentato tra le teste dei senior, mai documentato, sempre reinventato.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Dipendenza dalle persone chiave</h3>
+                    <p>Se il tuo responsabile di produzione, il controller o il commerciale senior si dimettono, l'operatività si paralizza. L'azienda perde memoria istituzionale a ogni turnover.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Tempo divorato da domande ripetitive</h3>
+                    <p>Tu e i tuoi manager rispondete alle stesse domande ogni settimana. L'assenza di procedure standard trasforma ogni operazione di routine in un problema da risolvere ex novo.</p>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <p>Il 73% delle PMI italiane non ha procedure operative scritte.</p>
+                <p>Il costo medio del turnover di un middle manager: 6-12 mesi di stipendio.</p>
+                <p>Il tempo medio di onboarding senza SOP: 4-6 mesi.</p>
+            </div>
+
+            <p style="text-align: center; font-size: 1.2rem; margin-top: 3rem;">Senza un'infrastruttura operativa, non stai costruendo un'azienda. Stai semplicemente acquistando il tuo posto di lavoro ogni mese.</p>
+        </div>
+    </section>
+
+    <section id="soluzione" class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Non consulenza. Implementazione.</h2>
+                <p class="intro-text">MODIO non produce slide né raccomandazioni generiche. Costruiamo l'infrastruttura digitale che codifica, preserva e rende azionabile il know-how critico della tua organizzazione.<br><br>Il nostro processo è chiavi in mano: estraiamo il know-how dalle teste delle persone, lo traduciamo in Standard Operating Procedures (SOP) digitali e lo implementiamo sulla nostra piattaforma proprietaria di Knowledge Management.</p>
+            </div>
+
+            <h3 style="text-align: center; margin-top: 3rem;">L'infrastruttura digitale MODIO</h3>
+            <p style="text-align: center; max-width: 700px; margin: 1rem auto 3rem;">Ogni procedura che costruiamo è:</p>
+
+            <div class="solution-features">
+                <div class="feature-item">
+                    <strong>Azionabile:</strong>
+                    <span>Step-by-step operativi, non teoria.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Centralizzata:</strong>
+                    <span>Accessibile da qualsiasi device, sempre aggiornata.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Tracciabile:</strong>
+                    <span>Versioning e modifiche documentate.</span>
+                </div>
+                <div class="feature-item">
+                    <strong>Scalabile:</strong>
+                    <span>Pronta per supportare la crescita senza riscrivere tutto.</span>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>Il risultato finale:</strong> un sistema operativo aziendale che funziona indipendentemente dalle persone che lo abitano. L'azienda guadagna memoria permanente, resilienza operativa e valore di mercato.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="servizi" class="section-accent">
+        <div class="container">
+            <div class="section-header">
+                <h2>Scegli il livello di implementazione</h2>
+                <p class="intro-text">Ogni azienda ha un livello di complessità operativa diverso. I nostri pacchetti sono progettati per adattarsi alla tua fase di crescita e alla profondità di integrazione necessaria.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>ESSENTIALS</h3>
+                    <p class="service-focus">Focus: Core Operations</p>
+                    <p>Ideale per PMI che vogliono mettere in sicurezza i reparti critici e ridurre la dipendenza dalle persone chiave nei processi fondamentali.</p>
+                    
+                    <ul>
+                        <li>15-20 SOP core (Amministrazione, Vendite, Produzione)</li>
+                        <li>Mappatura processi essenziali</li>
+                        <li>Implementazione su piattaforma digitale MODIO</li>
+                        <li>2 sessioni di formazione operative</li>
+                        <li>30 giorni di supporto post go-live</li>
+                    </ul>
+
+                    <div class="service-footer">
+                        <p><strong>Investimento:</strong> Prenota un colloquio strategico</p>
+                        <p><strong>Timeline:</strong> 4-6 settimane</p>
+                        <p><strong>Ideale per:</strong> Aziende 1-5M€ fatturato, 10-25 dipendenti</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <span class="service-tag">PIÙ SCELTO</span>
+                    <h3>COMPLETE</h3>
+                    <p class="service-focus">Focus: Full Business Integration</p>
+                    <p>Il nostro standard per la continuità operativa totale. Copre l'intera catena del valore e garantisce resilienza strutturale anche in caso di turnover critico.</p>
+                    
+                    <ul>
+                        <li>25-30 SOP complete (Cross-funzionali)</li>
+                        <li>Mappatura end-to-end dei processi</li>
+                        <li>Architettura digitale integrata</li>
+                        <li>Workflow automatizzati dove applicabile</li>
+                        <li>4 sessioni di formazione per reparto</li>
+                        <li>60 giorni di supporto + Change Management</li>
+                        <li>Revisione trimestrale (3 mesi)</li>
+                    </ul>
+
+                    <div class="service-footer">
+                        <p><strong>Investimento:</strong> Prenota un colloquio strategico</p>
+                        <p><strong>Timeline:</strong> 6-8 settimane</p>
+                        <p><strong>Ideale per:</strong> Aziende 5-15M€ fatturato, 25-75 dipendenti</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <h3>ENTERPRISE</h3>
+                    <p class="service-focus">Focus: Strategic Scaling & Media</p>
+                    <p>Per organizzazioni complesse che richiedono formazione multimediale, supporto esteso e aggiornamento continuo delle procedure operative. Include produzione video professionale per ogni SOP critica.</p>
+                    
+                    <ul>
+                        <li>35-40 SOP + Video Tutorial professionali</li>
+                        <li>Architettura digitale completa</li>
+                        <li>Produzione multimediale (video step-by-step)</li>
+                        <li>Integrazione con sistemi gestionali esistenti</li>
+                        <li>Change Management strutturato</li>
+                        <li>Supporto continuativo 12 mesi</li>
+                        <li>Revisioni trimestrali e aggiornamenti illimitati</li>
+                    </ul>
+
+                    <div class="service-footer">
+                        <p><strong>Investimento:</strong> Su misura Prenota un colloquio strategico</p>
+                        <p><strong>Timeline:</strong> 8-12 settimane</p>
+                        <p><strong>Ideale per:</strong> Aziende 10M€+ fatturato, 75+ dipendenti, multi-sede</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 4rem;">
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Non sei sicuro del livello adatto?</p>
+                <a href="#contatti" class="cta-primary">Prenota un colloquio strategico</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="metodo" class="section-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2>Come implementiamo il tuo Sistema Operativo</h2>
+                <p class="intro-text">Il nostro processo è millimetrico. Non lasciamo nulla al caso. Ogni fase è progettata per estrarre, codificare e validare il know-how operativo senza rallentare la tua operatività quotidiana.</p>
+            </div>
+
+            <div class="method-steps">
+                <div class="method-step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Diagnosi Operativa</h3>
+                        <p>Mappiamo i processi critici e identifichiamo i colli di bottiglia operativi. Analizziamo dove il know-how è concentrato e dove esiste il rischio maggiore di discontinuità.</p>
+                        <div class="step-output">
+                            <strong>Output:</strong> Report diagnostico + Prioritizzazione delle aree critiche
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method-step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Estrazione del Know-how</h3>
+                        <p>Conduciamo interviste strutturate con i tuoi responsabili e operatori chiave. Raccogliamo dati, documenti esistenti, best practice tacite. Trasformiamo il sapere implicito in materiale codificabile.</p>
+                        <div class="step-output">
+                            <strong>Output:</strong> Knowledge base grezza + Flussi operativi preliminari
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method-step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Architettura Digitale</h3>
+                        <p>Costruiamo le SOP sulla nostra piattaforma proprietaria. Ogni procedura è scritta in formato azionabile, organizzata per reparto e processo, accessibile da qualsiasi device.</p>
+                        <div class="step-output">
+                            <strong>Output:</strong> Sistema operativo digitale completo
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method-step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Validazione & Testing</h3>
+                        <p>Ogni procedura viene revisionata dai responsabili di reparto. Testiamo la chiarezza, l'applicabilità e la completezza. Raffiniamo fino a quando ogni SOP è operativamente perfetta.</p>
+                        <div class="step-output">
+                            <strong>Output:</strong> SOP validate e pronte per il rollout
+                        </div>
+                    </div>
+                </div>
+
+                <div class="method-step">
+                    <div class="step-number">05</div>
+                    <div class="step-content">
+                        <h3>Change Management</h3>
+                        <p>Formiamo il team all'utilizzo del nuovo sistema. Accompagniamo il go-live con sessioni operative dedicate. Monitoriamo l'adozione e forniamo supporto continuativo per garantire che il sistema venga effettivamente utilizzato.</p>
+                        <div class="step-output">
+                            <strong>Output:</strong> Team autonomo + Sistema operativo a regime
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-box">
+                <p><strong>Il risultato:</strong> Un'azienda che ha memoria istituzionale permanente, resilienza operativa e autonomia dalle persone chiave.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>ROI misurabile. Non promesse.</h2>
+                <p class="intro-text">Un Sistema Operativo Aziendale non è un costo. È un moltiplicatore di efficienza e un de-risking strutturale che aumenta il valore dell'asset.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>Onboarding dimezzato</h3>
+                    <p>I nuovi assunti diventano produttivi in metà tempo. Ogni procedura è già documentata, ogni processo è già tracciato. Zero tempo sprecato a reinventare la ruota.</p>
+                    <p class="benefit-data">Riduzione media del 50% del time-to-productivity.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>De-risking operativo</h3>
+                    <p>L'azienda non si paralizza se una persona chiave si dimette o si assenta. Il know-how è preservato nell'infrastruttura digitale, non nelle teste dei singoli.</p>
+                    <p class="benefit-data">Continuità operativa garantita anche con turnover del 30%.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>Scalabilità senza caos</h3>
+                    <p>L'infrastruttura operativa è pronta per supportare il raddoppio del volume senza raddoppiare la complessità. Ogni nuovo dipendente, ogni nuovo cliente, ogni nuova sede trova un sistema già funzionante.</p>
+                    <p class="benefit-data">Crescita gestibile senza collasso organizzativo.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3>Valore dell'Asset</h3>
+                    <p>Un'azienda con procedure codificate, know-how documentato e autonomia operativa vale di più sul mercato. In caso di due diligence, M&A o ingresso di soci, il sistema operativo è un moltiplicatore di valutazione.</p>
+                    <p class="benefit-data">Le aziende procedurizzate ottengono multipli di EBITDA superiori del 15-25%.</p>
+                </div>
+            </div>
+
+            <div class="case-snapshot">
+                <strong>Case snapshot: PMI manifatturiera, 8M€ fatturato.</strong>
+                <p><strong>Prima di MODIO:</strong> Onboarding 6 mesi, 3 persone chiave insostituibili, caos documentale.</p>
+                <p><strong>Dopo MODIO:</strong> Onboarding 8 settimane, turnover gestito senza interruzioni, due diligence completata in 4 settimane invece di 12.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-accent">
+        <div class="container">
+            <div class="section-header">
+                <h2>Un sistema adattabile a ogni complessità</h2>
+                <p class="intro-text">Il Sistema Operativo MODIO si adatta alla natura specifica del tuo business. Che tu gestisca linee di produzione, cucine industriali, studi professionali o magazzini logistici, l'architettura digitale è costruita sulle tue esigenze operative.</p>
+            </div>
+
+            <div class="sectors-grid">
+                <div class="sector-card">
+                    <h3>Manifattura</h3>
+                    <p>Dalla gestione della produzione al controllo qualità, fino alla manutenzione degli impianti. Codifichiamo ogni fase del ciclo produttivo per garantire standard ripetibili e ridurre gli scarti.</p>
+                </div>
+
+                <div class="sector-card">
+                    <h3>Food & Beverage</h3>
+                    <p>HACCP, gestione fornitori, ricettari standardizzati, procedure di sicurezza alimentare. Il know-how delle tue cucine e dei tuoi reparti produttivi diventa patrimonio aziendale permanente.</p>
+                </div>
+
+                <div class="sector-card">
+                    <h3>Servizi Professionali</h3>
+                    <p>Studi legali, commercialisti, consulenti. Standardizziamo i workflow interni, le procedure client-facing, la gestione documentale. Ogni collaboratore sa esattamente cosa fare, quando e come.</p>
+                </div>
+
+                <div class="sector-card">
+                    <h3>Logistica & Distribuzione</h3>
+                    <p>Gestione magazzino, picking, spedizioni, gestione resi. Ogni operatore ha accesso immediato alle procedure operative, riducendo errori e tempi di formazione.</p>
+                </div>
+            </div>
+
+            <p style="text-align: center; max-width: 800px; margin: 3rem auto 0; font-size: 1.05rem;">Indipendentemente dal settore, il principio è lo stesso: estrarre il know-how critico, codificarlo in procedure digitali, renderlo accessibile e azionabile per chiunque.</p>
+        </div>
+    </section>
+
+    <section class="section-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>MODIO: Implementatori di infrastrutture operative</h2>
+            </div>
+
+            <div class="about-content">
+                <p>MODIO nasce dalla convinzione che le PMI italiane non abbiano bisogno di più consulenza. Hanno bisogno di qualcuno che costruisca, materialmente, l'infrastruttura operativa che manca.</p>
+
+                <p>Non produciamo report. Non facciamo brainstorming strategici. Non lasciamo che sia l'imprenditore a "implementare le raccomandazioni".</p>
+
+                <p>Noi facciamo il lavoro sporco: estraiamo il know-how, scriviamo le procedure, costruiamo il sistema, formiamo il team. Consegniamo un Sistema Operativo Aziendale funzionante, non una lista di cose da fare.</p>
+
+                <div class="highlight-box">
+                    <p><strong>La nostra promessa:</strong> Quando lavori con MODIO, ottieni un asset digitale permanente che aumenta il valore della tua azienda, riduce la dipendenza operativa e protegge la continuità del business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-accent">
+        <div class="container">
+            <div class="section-header">
+                <h2>Domande frequenti</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <p class="faq-question">Quanto tempo richiede l'implementazione?</p>
+                    <p class="faq-answer">Dipende dal livello di servizio. ESSENTIALS: 4-6 settimane. COMPLETE: 6-8 settimane. ENTERPRISE: 8-12 settimane. Il processo è progettato per non rallentare la tua operatività quotidiana.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">Devo interrompere l'operatività durante l'implementazione?</p>
+                    <p class="faq-answer">No. Lavoriamo in parallelo alle tue attività ordinarie. Le interviste e le sessioni di validazione sono programmate per minimizzare l'impatto operativo.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">Cosa succede se le procedure devono essere aggiornate?</p>
+                    <p class="faq-answer">Ogni pacchetto include supporto post go-live. Per aggiornamenti continui, il livello ENTERPRISE offre revisioni trimestrali illimitate per 12 mesi.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">La piattaforma è accessibile da mobile?</p>
+                    <p class="faq-answer">Sì. L'infrastruttura digitale MODIO è accessibile da qualsiasi device (desktop, tablet, smartphone), in qualsiasi momento.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">Possiamo iniziare con un reparto e poi espandere?</p>
+                    <p class="faq-answer">Assolutamente. Molti clienti iniziano con ESSENTIALS per testare l'approccio sui reparti core, poi espandono con COMPLETE o ENTERPRISE.</p>
+                </div>
+
+                <div class="faq-item">
+                    <p class="faq-question">Quanto costa mantenere il sistema nel tempo?</p>
+                    <p class="faq-answer">La piattaforma digitale è inclusa nel costo di implementazione per il primo anno. Dal secondo anno in poi, il canone annuale varia in base al livello di servizio e al numero di utenti attivi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contatti" class="final-cta">
+        <div class="container">
+            <h2>Proteggi il valore della tua azienda.</h2>
+            <p>Un'azienda senza sistema operativo è un lavoro travestito da impresa. Un'azienda con infrastruttura operativa codificata è un asset che funziona, scala e vale.</p>
+            <p>Se sei pronto a smettere di essere l'unico ingranaggio che tiene insieme l'organizzazione, parliamone.</p>
+            <a href="mailto:info@modio.it" class="cta-primary">Prenota un colloquio strategico</a>
+            <p class="cta-secondary">45 minuti per mappare il tuo attrito operativo e valutare se MODIO è adatto alla tua realtà.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MODIO S.r.l.</h4>
+                    <p>Via [Indirizzo], [Città]</p>
+                    <p>P.IVA [Numero]</p>
+                    <p style="margin-top: 1.5rem;">Email: info@modio.it</p>
+                    <p>Tel: [Numero]</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Link Rapidi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#problema">Il Problema</a></li>
+                        <li><a href="#soluzione">La Soluzione</a></li>
+                        <li><a href="#servizi">Servizi</a></li>
+                        <li><a href="#metodo">Metodo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Informazioni</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#contatti">Contatti</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 MODIO. Tutti i diritti riservati.</p>
+                <p>Il Sistema Operativo Aziendale è un marchio registrato MODIO S.r.l.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinkItems = document.querySelectorAll('.nav-links a');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenuToggle.classList.toggle('active');
+            navLinks.classList.toggle('mobile-active');
+        });
+        
+        // Close menu when clicking on a link
+        navLinkItems.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenuToggle.classList.remove('active');
+                navLinks.classList.remove('mobile-active');
+            });
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav')) {
+                mobileMenuToggle.classList.remove('active');
+                navLinks.classList.remove('mobile-active');
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
